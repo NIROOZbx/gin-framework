@@ -12,7 +12,7 @@ func loginHandle(c *gin.Context) {
 	username := c.PostForm("username")
 	password := c.PostForm("password")
 
-	fmt.Println("-----The user name is ",username,"and the password is ----",password)
+	fmt.Println("-----The user name is ", username, "and the password is ----", password)
 
 	if username == "harry" && password == "1234" {
 		c.SetCookie("user_login", "abc123", 3000, "/", "localhost", false, true)
@@ -31,7 +31,7 @@ func homeHandle(c *gin.Context) {
 		return
 	}
 
-	c.HTML(200,"index.html", gin.H{"name":"nirooz"})
+	c.HTML(200, "index.html", gin.H{"name": "nirooz"})
 
 }
 
@@ -42,13 +42,13 @@ func logoutHandle(c *gin.Context) {
 
 }
 
-func formHandle(c *gin.Context){
+func formHandle(c *gin.Context) {
 	c.File("./form.html")
 }
 
 func main() {
 	router := gin.Default()
-	
+
 	router.LoadHTMLFiles("index.html")
 
 	router.POST("/login", loginHandle)
